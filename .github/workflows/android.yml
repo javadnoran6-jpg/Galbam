@@ -7,7 +7,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -24,12 +28,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          cmdline-tools-version: 15859902
-          accept-android-sdk-licenses: true
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+      - name: Check preinstalled Android SDK
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          echo "Android SDK is ready"
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
@@ -47,10 +50,10 @@ jobs:
           }
           CONFIG
 
-      - name: Build Web
+      - name: Build website
         run: npm run build
 
-      - name: Create Android
+      - name: Add Android
         run: npx cap add android
 
       - name: Sync Android
