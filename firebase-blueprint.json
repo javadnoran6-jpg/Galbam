@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile, character appearance, and game stats for a player in Javad & Paria",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shortId": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\.\\-]+$" },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "characterId": { "type": "string", "enum": ["paria", "javad", "citizen"] },
+        "characterConfig": { "type": "object" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "diamonds": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "friendsCount": { "type": "integer" },
+        "messagesCount": { "type": "integer" },
+        "gamesWon": { "type": "integer" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "ownedItems": { "type": "array" },
+        "isOnline": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "shortId", "displayName", "username", "characterId", "level", "xp", "diamonds", "coins", "isOnline", "isBanned", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII, blocked users list, and personal preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "notificationsEnabled": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "allowFriendRequests": { "type": "boolean" },
+        "blockedUsers": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "notificationsEnabled", "soundEnabled", "allowFriendRequests", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin registry entry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "adminName", "assignedBy", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Social group or chat room created by players",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 240 },
+        "inviteCode": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isPrivate": { "type": "boolean" },
+        "memberCount": { "type": "integer" },
+        "accentTheme": { "type": "string", "enum": ["rose", "amethyst", "gold", "indigo"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "inviteCode", "ownerId", "ownerName", "isPrivate", "memberCount", "accentTheme", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Member document in group subcollection",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["owner", "moderator", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "joinedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Public, group, or private direct message",
+      "type": "object",
+      "properties": {
+        "roomType": { "type": "string", "enum": ["public", "group", "dm"] },
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "senderAvatar": { "type": "string", "maxLength": 500 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isReported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomType", "roomId", "senderId", "senderName", "text", "isReported", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request and confirmed friendship between two players",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "requesterAvatar": { "type": "string", "maxLength": 500 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "recipientAvatar": { "type": "string", "maxLength": 500 },
+        "participants": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "requesterName", "recipientId", "recipientName", "participants", "status", "createdAt", "updatedAt"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "Shared photo and memory card in the Memory Room museum and user album",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "albumName": { "type": "string", "maxLength": 60 },
+        "frameStyle": { "type": "string", "enum": ["gold", "neon_pink", "amethyst", "classic"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "locationName": { "type": "string", "maxLength": 60 },
+        "memoryDate": { "type": "string", "maxLength": 40 },
+        "isPrivate": { "type": "boolean" },
+        "showInHome": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "title", "caption", "imageUrl", "isPrivate", "showInHome", "likesCount", "createdAt"]
+    },
+    "MemoryLike": {
+      "title": "MemoryLike",
+      "description": "Single like record for a memory",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "SharedHome": {
+      "title": "SharedHome",
+      "description": "Customizable rooms, wall colors, and furniture layout for the player's shared home",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeRoom": { "type": "string", "maxLength": 40 },
+        "wallColors": { "type": "object" },
+        "furniture": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "activeRoom", "wallColors", "furniture", "updatedAt"]
+    },
+    "StoreItem": {
+      "title": "StoreItem",
+      "description": "Purchasable item in the city store managed by admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["outfit", "furniture", "frame", "decor", "gift", "vip"] },
+        "priceDiamonds": { "type": "integer" },
+        "priceCoins": { "type": "integer" },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "priceDiamonds", "priceCoins", "iconKey", "isActive", "createdAt", "updatedAt"]
+    },
+    "Gift": {
+      "title": "Gift",
+      "description": "Gift sent from one player to another",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "receiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "diamondValue": { "type": "integer" },
+        "message": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["sent", "claimed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "receiverId", "receiverName", "itemTitle", "diamondValue", "message", "status", "createdAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Wallet ledger entry for diamonds and coins",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["purchase", "gift_sent", "gift_claimed", "game_reward", "mission_reward", "admin_grant", "daily_bonus"] },
+        "currency": { "type": "string", "enum": ["diamonds", "coins"] },
+        "amount": { "type": "integer" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "currency", "amount", "description", "createdAt"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Daily or weekly mission managed by admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "cadence": { "type": "string", "enum": ["daily", "weekly"] },
+        "actionKey": { "type": "string", "enum": ["login", "chat", "game", "group", "friend", "memory"] },
+        "targetCount": { "type": "integer" },
+        "rewardCoins": { "type": "integer" },
+        "rewardXp": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "cadence", "actionKey", "targetCount", "rewardCoins", "rewardXp", "isActive", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for an offensive message or user",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "messageText": { "type": "string", "maxLength": 1000 },
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetUserName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "messageId", "messageText", "targetUserId", "targetUserName", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "City-wide announcement published by Paria admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "authorName", "priority", "createdAt"]
+    },
+    "AppUpdate": {
+      "title": "AppUpdate",
+      "description": "Published game update release notes",
+      "type": "object",
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notes": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "publishedBy": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "title", "notes", "publishedBy", "createdAt"]
+    },
+    "GameMatch": {
+      "title": "GameMatch",
+      "description": "Completed mini-game match history",
+      "type": "object",
+      "properties": {
+        "player1Id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "player1Name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "player2Id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "player2Name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "gameType": { "type": "string", "enum": ["racing", "speed", "dice", "word", "trivia", "memory", "coop", "xo"] },
+        "winnerId": { "type": "string", "maxLength": 128 },
+        "rewardCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["player1Id", "player1Name", "player2Id", "player2Name", "gameType", "winnerId", "rewardCoins", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["message", "friend", "group", "gift", "game", "announcement", "mission"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "maxLength": 240 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public player profile and game stats"
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII and personal preferences"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records"
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Player-created groups and chat rooms"
+    },
+    "/groups/{groupId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Members belonging to a group"
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Public, group, and private chat messages"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and active friendships"
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/Memory" },
+      "description": "Memory room shared photo album items"
+    },
+    "/memories/{memoryId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/MemoryLike" },
+      "description": "Likes for each memory item"
+    },
+    "/shared_homes/{userId}": {
+      "schema": { "$ref": "#/entities/SharedHome" },
+      "description": "Player shared home rooms and decoration state"
+    },
+    "/store_items/{itemId}": {
+      "schema": { "$ref": "#/entities/StoreItem" },
+      "description": "City store catalog items"
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/Gift" },
+      "description": "Gifts sent between players"
+    },
+    "/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Player wallet ledger"
+    },
+    "/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/Mission" },
+      "description": "Daily and weekly missions"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Reported messages for Paria admin moderation"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "City-wide announcements by admin"
+    },
+    "/app_updates/{updateId}": {
+      "schema": { "$ref": "#/entities/AppUpdate" },
+      "description": "Published application release updates"
+    },
+    "/game_matches/{matchId}": {
+      "schema": { "$ref": "#/entities/GameMatch" },
+      "description": "Mini-game match records"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user real-time notifications"
+    }
+  }
+}
